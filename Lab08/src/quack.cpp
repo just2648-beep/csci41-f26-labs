@@ -1,4 +1,6 @@
-// CSCI 41 -- Lab 08: Stacks and Queues
+Quack::Quack() : data_(nullptr), capacity_(0), size_(0), frontIndex_(0) {
+    // TODO: start with a small buffer. capacity_ must be at least 1.
+    th// CSCI 41 -- Lab 08: Stacks and Queues
 //
 // Implement every function below. Read include/quack.h first: it states the
 // representation and exactly what each function must do.
@@ -28,164 +30,90 @@
 
 #include <stdexcept>
 
-#include "quack.h"
-
-#include "quack.h"
-
-Quack::Quack() : Quack(4) {}
+row std::logic_error("not implemented: Quack()");
+}
 
 Quack::Quack(int initialCapacity)
-    : data_(new int[initialCapacity]),
-      capacity_(initialCapacity),
-      size_(0),
-      frontIndex_(0) {}
+    : data_(nullptr), capacity_(0), size_(0), frontIndex_(0) {
+    (void)initialCapacity;
+    throw std::logic_error("not implemented: Quack(int)");
+}
 
 Quack::Quack(const Quack& other)
-    : data_(new int[other.capacity_]),
-      capacity_(other.capacity_),
-      size_(other.size_),
-      frontIndex_(0) {
-    for (int i = 0; i < size_; ++i) {
-        data_[i] = other.data_[other.physicalIndex(i)];
-    }
+    : data_(nullptr), capacity_(0), size_(0), frontIndex_(0) {
+    (void)other;
+    throw std::logic_error("not implemented: copy constructor");
 }
 
 Quack& Quack::operator=(const Quack& other) {
-    if (this == &other) {
-        return *this;
-    }
-
-    int* newData = new int[other.capacity_];
-
-    for (int i = 0; i < other.size_; ++i) {
-        newData[i] = other.data_[other.physicalIndex(i)];
-    }
-
-    delete[] data_;
-    data_ = newData;
-    capacity_ = other.capacity_;
-    size_ = other.size_;
-    frontIndex_ = 0;
-
-    return *this;
+    (void)other;
+    throw std::logic_error("not implemented: operator=");
 }
 
 Quack::~Quack() {
-    delete[] data_;
+    // TODO: give the buffer back.
 }
 
 bool Quack::empty() const {
-    return size_ == 0;
+    throw std::logic_error("not implemented: empty");
 }
 
 int Quack::size() const {
-    return size_;
+    throw std::logic_error("not implemented: size");
 }
 
 int Quack::capacity() const {
-    return capacity_;
+    throw std::logic_error("not implemented: capacity");
 }
 
 void Quack::pushFront(int value) {
-    if (size_ == capacity_) {
-        grow();
-    }
-
-    frontIndex_ = (frontIndex_ - 1 + capacity_) % capacity_;
-    data_[frontIndex_] = value;
-    ++size_;
+    (void)value;
+    throw std::logic_error("not implemented: pushFront");
 }
 
 void Quack::pushBack(int value) {
-    if (size_ == capacity_) {
-        grow();
-    }
-
-    data_[physicalIndex(size_)] = value;
-    ++size_;
+    (void)value;
+    throw std::logic_error("not implemented: pushBack");
 }
 
 bool Quack::popFront(int& out) {
-    if (empty()) {
-        return false;
-    }
-
-    out = data_[frontIndex_];
-    frontIndex_ = (frontIndex_ + 1) % capacity_;
-    --size_;
-    return true;
+    (void)out;
+    throw std::logic_error("not implemented: popFront");
 }
 
 bool Quack::popBack(int& out) {
-    if (empty()) {
-        return false;
-    }
-
-    out = data_[physicalIndex(size_ - 1)];
-    --size_;
-    return true;
+    (void)out;
+    throw std::logic_error("not implemented: popBack");
 }
 
 bool Quack::peekFront(int& out) const {
-    if (empty()) {
-        return false;
-    }
-
-    out = data_[frontIndex_];
-    return true;
+    (void)out;
+    throw std::logic_error("not implemented: peekFront");
 }
 
 bool Quack::peekBack(int& out) const {
-    if (empty()) {
-        return false;
-    }
-
-    out = data_[physicalIndex(size_ - 1)];
-    return true;
+    (void)out;
+    throw std::logic_error("not implemented: peekBack");
 }
 
 bool Quack::quack(int& frontOut, int& backOut) {
-    if (size_ < 2) {
-        return false;
-    }
-
-    frontOut = data_[frontIndex_];
-    backOut = data_[physicalIndex(size_ - 1)];
-    frontIndex_ = (frontIndex_ + 1) % capacity_;
-    size_ -= 2;
-    return true;
+    (void)frontOut; (void)backOut;
+    throw std::logic_error("not implemented: quack");
 }
 
 void Quack::clear() {
-    size_ = 0;
-    frontIndex_ = 0;
+    throw std::logic_error("not implemented: clear");
 }
 
 std::vector<int> Quack::toVector() const {
-    std::vector<int> result;
-    result.reserve(size_);
-
-    for (int i = 0; i < size_; ++i) {
-        result.push_back(data_[physicalIndex(i)]);
-    }
-
-    return result;
+    throw std::logic_error("not implemented: toVector");
 }
 
 int Quack::physicalIndex(int logicalOffset) const {
-    return (frontIndex_ + logicalOffset) % capacity_;
+    (void)logicalOffset;
+    throw std::logic_error("not implemented: physicalIndex");
 }
 
 void Quack::grow() {
-    const int newCapacity = capacity_ * 2;
-    int* newData = new int[newCapacity];
-
-    for (int i = 0; i < size_; ++i) {
-        newData[i] = data_[physicalIndex(i)];
-    }
-
-    delete[] data_;
-    data_ = newData;
-    capacity_ = newCapacity;
-    frontIndex_ = 0;
+    throw std::logic_error("not implemented: grow");
 }
