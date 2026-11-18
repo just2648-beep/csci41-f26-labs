@@ -199,13 +199,7 @@ void WordCount::put(const std::string& word, int count) {
 }
 
 void WordCount::increment(const std::string& word) {
-    const int index = findSlot(word);
-
-    if (index == -1) {
-        put(word, 1);
-    } else {
-        put(word, slots_[index].count + 1);
-    }
+    put(word, get(word) + 1);
 }
 
 bool WordCount::erase(const std::string& word) {
