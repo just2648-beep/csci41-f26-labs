@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-include_directories(.)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 
 if (MSVC)
   add_compile_options(/W4 /permissive-)
@@ -14,7 +14,7 @@ else()
 endif()
 
 add_library(graph_lib GraphTraversalInt.cpp)
-target_include_directories(graph_lib PUBLIC .)
+target_include_directories(graph_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_executable(lab11 main_demo.cpp)
 target_link_libraries(lab11 PRIVATE graph_lib)
