@@ -30,10 +30,14 @@ void GraphTraversalInt::validateVertex(int vertex) const {
 
 // ---- yours ----------------------------------------------------------------
 
-std::vector<int> GraphTraversalInt::bfsOrder(int start) const {
+bool GraphTraversalInt::pathExists(int start, int goal) const {
     validateVertex(start);
+    validateVertex(goal);
 
-    std::vector<int> result;
+    if (start == goal) {
+        return true;
+    }
+
     std::vector<bool> visited(adj_.size(), false);
     std::queue<int> pending;
 
@@ -44,9 +48,11 @@ std::vector<int> GraphTraversalInt::bfsOrder(int start) const {
         int current = pending.front();
         pending.pop();
 
-        result.push_back(current);
-
         for (int neighbor : adj_[current]) {
+            if (neighbor == goal) {
+                return true;
+            }
+
             if (!visited[neighbor]) {
                 visited[neighbor] = true;
                 pending.push(neighbor);
@@ -54,5 +60,5 @@ std::vector<int> GraphTraversalInt::bfsOrder(int start) const {
         }
     }
 
-    return result;
+    return false;
 }
