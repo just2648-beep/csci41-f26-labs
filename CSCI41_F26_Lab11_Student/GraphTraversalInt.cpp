@@ -30,43 +30,29 @@ void GraphTraversalInt::validateVertex(int vertex) const {
 
 // ---- yours ----------------------------------------------------------------
 
-void GraphTraversalInt::addUndirectedEdge(int a, int b) {
-    validateVertex(a);
-    validateVertex(b);
+std::vector<int> GraphTraversalInt::bfsOrder(int start) const {
+    validateVertex(start);
 
-    if (a == b) {
-        return;
+    std::vector<int> result;
+    std::vector<bool> visited(adj_.size(), false);
+    std::queue<int> pending;
+
+    visited[start] = true;
+    pending.push(start);
+
+    while (!pending.empty()) {
+        int current = pending.front();
+        pending.pop();
+
+        result.push_back(current);
+
+        for (int neighbor : adj_[current]) {
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                pending.push(neighbor);
+            }
+        }
     }
 
-    if (std::binary_search(adj_[a].begin(), adj_[a].end(), b)) {
-        return;
-    }
-
-    adj_[a].insert(
-        std::lower_bound(adj_[a].begin(), adj_[a].end(), b),
-        b
-    );
-
-    adj_[b].insert(
-        std::lower_bound(adj_[b].begin(), adj_[b].end(), a),
-        a
-    );
-
-    ++edgeCount_;
-}
-
-bool GraphTraversalInt::hasEdge(int a, int b) const {
-    validateVertex(a);
-    validateVertex(b);
-
-    return std::binary_search(
-        adj_[a].begin(),
-        adj_[a].end(),
-        b
-    );
-}
-
-std::vector<int> GraphTraversalInt::neighbors(int vertex) const {
-    validateVertex(vertex);
-    return adj_[vertex];
+    return result;
 }
